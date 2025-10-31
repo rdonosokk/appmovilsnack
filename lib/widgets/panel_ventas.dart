@@ -666,7 +666,7 @@ class _PanelVentasState extends State<PanelVentas> {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Total: \${_montoTotal.toStringAsFixed(0)}',
+                  'Total: \$${_montoTotal.toStringAsFixed(0)}',
                   style: GoogleFonts.poppins(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -1017,7 +1017,7 @@ class _PanelVentasState extends State<PanelVentas> {
                                             ),
                                             const SizedBox(height: 4),
                                             Text(
-                                              '\${precioProducto.toStringAsFixed(0)}',
+                                              '\$${precioProducto.toStringAsFixed(0)}',
                                               style: GoogleFonts.poppins(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.bold,
@@ -1042,7 +1042,7 @@ class _PanelVentasState extends State<PanelVentas> {
                                             ),
                                           ),
                                           child: Text(
-                                            'Stock: $stockProducto',
+                                            'Stock: ${stockProducto.toString()}',
                                             style: GoogleFonts.poppins(
                                               color: Colors.white,
                                               fontSize: 10,
@@ -1077,7 +1077,7 @@ class _PanelVentasState extends State<PanelVentas> {
                             const Icon(Icons.shopping_cart),
                             const SizedBox(width: 8),
                             Text(
-                              'Ver Carrito (\${_montoTotal.toStringAsFixed(0)})',
+                              'Ver Carrito (\$${_montoTotal.toStringAsFixed(0)})',
                               style: GoogleFonts.poppins(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,

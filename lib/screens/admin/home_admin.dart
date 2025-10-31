@@ -1,7 +1,10 @@
 // lib/home_admin.dart
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:front_appsnack/widgets/dashboard_card.dart';
+import 'package:front_appsnack/auth/login_screen.dart';
+import 'indicadores_sistema.dart';
 
 class HomeAdmin extends StatefulWidget {
   const HomeAdmin({super.key});
@@ -17,7 +20,7 @@ class _HomeAdminState extends State<HomeAdmin> {
         .get();
     int total = 0;
     for (var doc in salesSnapshot.docs) {
-      final data = doc.data() as Map<String, dynamic>;
+      final data = doc.data();
       total += (data['monto'] ?? 0) as int;
     }
     return total;
@@ -66,7 +69,14 @@ class _HomeAdminState extends State<HomeAdmin> {
               icon: Icons.insights,
               title: 'Indicadores del Sistema',
               subtitle: 'Toca para ver detalle de ventas, usuarios y stock',
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const IndicadoresSistema(),
+                  ),
+                );
+              },
               darkText: true,
             ),
             const SizedBox(height: 20),
@@ -294,7 +304,16 @@ class _AdminDrawer extends StatelessWidget {
               text: 'Cerrar Sesión',
               onTap: () async {
                 Navigator.pop(context);
-                // TODO: cerrar sesión
+                await FirebaseAuth.instance.signOut();
+                if (context.mounted) {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const LoginScreen(),
+                    ),
+                    (Route<dynamic> route) => false,
+                  );
+                }
               },
             ),
 

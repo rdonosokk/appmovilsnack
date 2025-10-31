@@ -3,7 +3,10 @@ import 'package:front_appsnack/auth/login_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:front_appsnack/widgets/panel_ventas.dart';
+import 'package:front_appsnack/widgets/estadio_selection.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'mis_estadisticas_screen.dart';
+import 'bandejeo_screen.dart';
 
 class HomeVendedor extends StatefulWidget {
   final String eventId;
@@ -111,6 +114,18 @@ class _HomeVendedorState extends State<HomeVendedor> {
       key: _scaffoldKey,
       backgroundColor: backgroundColor,
       appBar: AppBar(
+        backgroundColor: primaryColor,
+        foregroundColor: accentColor,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const EstadioSelection()),
+            );
+          },
+        ),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -126,9 +141,6 @@ class _HomeVendedorState extends State<HomeVendedor> {
             ),
           ],
         ),
-        backgroundColor: primaryColor,
-        foregroundColor: accentColor,
-        automaticallyImplyLeading: false,
         actions: [
           IconButton(
             icon: const Icon(Icons.menu),
@@ -437,7 +449,15 @@ class _HomeVendedorState extends State<HomeVendedor> {
               title: 'Mis Estadísticas',
               onTap: () {
                 Navigator.pop(context);
-                _showComingSoon(context, 'Mis Estadísticas');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => MisEstadisticasScreen(
+                      eventoId: widget.eventId,
+                      sectorId: widget.sectorId,
+                    ),
+                  ),
+                );
               },
             ),
             _buildDrawerItem(
@@ -445,7 +465,16 @@ class _HomeVendedorState extends State<HomeVendedor> {
               title: 'Bandejeo',
               onTap: () {
                 Navigator.pop(context);
-                _showComingSoon(context, 'Bandejeo');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => BandejeoScreen(
+                      eventoId: widget.eventId,
+                      sectorId: widget.sectorId,
+                      nombreSector: widget.nombreSector,
+                    ),
+                  ),
+                );
               },
             ),
             const Divider(color: Colors.white24, height: 1),
@@ -491,19 +520,6 @@ class _HomeVendedorState extends State<HomeVendedor> {
       ),
       onTap: onTap,
       hoverColor: accentColor.withValues(alpha: 0.1),
-    );
-  }
-
-  void _showComingSoon(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          '$feature - Próximamente disponible',
-          style: GoogleFonts.poppins(),
-        ),
-        backgroundColor: primaryColor,
-        behavior: SnackBarBehavior.floating,
-      ),
     );
   }
 }
